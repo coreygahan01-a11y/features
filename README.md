@@ -82,7 +82,6 @@ devcontainer build --workspace-folder <path-to-my-project-with-devcontainer>
 │   │   └── test.sh
 │   ├── go
 |   |   ├── scenarios.json
-|   |   ├── test_scenario_1.json
 │   |   └── test.sh
 |   ├── ...
 │   │   └── test.sh
@@ -92,8 +91,10 @@ devcontainer build --workspace-folder <path-to-my-project-with-devcontainer>
 -   [`src`](src) - A collection of subfolders, each declaring a Feature. Each subfolder contains at least a
     `devcontainer-feature.json` and an `install.sh` script.
 -   [`test`](test) - Mirroring `src`, a folder-per-feature with at least a `test.sh` script. The
-    [`devcontainer` CLI](https://github.com/devcontainers/cli) will execute
+    [`devcontainer` CLI](https://github.com/devcontainers/cli) can execute
     [these tests in CI](https://github.com/devcontainers/features/blob/main/.github/workflows/test-all.yaml).
+    Feature-specific base images and options are declared in `scenarios.json`; it is not required in every test
+    folder.
 
 ## Contributions
 
